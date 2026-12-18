@@ -1,0 +1,16 @@
+{
+  "name": "rocket-arena-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rocket Arena 3D with 1v1 online matchmaking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}

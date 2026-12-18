@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="Rocket Arena 3D: fútbol con coches, turbo, saltos y una arena futurista.">
+<title>Rocket Arena 3D</title>
+<style>
+:root{color-scheme:dark;--bg:#06101c;--panel:#0d1d2d;--cyan:#39ddff;--orange:#ff9145;--muted:#a9bfd0;--line:#ffffff20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#153b56 0,#071321 48%,#040a12 100%);color:#f4faff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:1000;letter-spacing:1.4px}
+.logo{width:37px;height:37px;border-radius:11px;background:linear-gradient(140deg,var(--cyan),#197ca8);display:grid;place-items:center;color:#03131f;font-size:21px;box-shadow:0 0 28px #39ddff48}
+.brand span span{color:var(--cyan)}
+.nav{display:flex;gap:22px;color:var(--muted);font-size:13px;font-weight:700}
+.nav a:hover{color:white}
+.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#56f0b2;box-shadow:0 0 12px #56f0b2}
+h1{font-size:clamp(43px,7vw,76px);line-height:.95;letter-spacing:-3px;margin:17px 0 18px;font-weight:1000}
+h1 span{display:block;color:var(--cyan);text-shadow:0 0 32px #22cfff38}
+.lead{max-width:560px;color:#bed0df;line-height:1.7;font-size:16px;margin:0 0 25px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border:1px solid var(--line);border-radius:12px;padding:13px 19px;font-weight:900;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s}
+.btn.primary{background:linear-gradient(105deg,#39ddff,#8cecff);color:#03121d;border:0;box-shadow:0 10px 28px #27cfff35}
+.btn.secondary{background:#ffffff09;color:#edf8ff}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.visual{min-height:270px;border:1px solid #65dfff35;border-radius:24px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 70%,#1a6680 0,#10344b 35%,#091727 72%);box-shadow:0 22px 65px #0007}
+.visual:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#071321a8),repeating-linear-gradient(90deg,transparent 0 48px,#8cecff0b 49px 50px),repeating-linear-gradient(0deg,transparent 0 48px,#8cecff0b 49px 50px);transform:perspective(260px) rotateX(58deg) scale(1.5);transform-origin:bottom}
+.orb{position:absolute;width:78px;height:78px;border-radius:50%;top:55px;left:calc(50% - 39px);background:radial-gradient(circle at 30% 25%,#fff,#d7e9f4 28%,#8da8bd 65%,#344b63);box-shadow:0 12px 30px #0008,0 0 30px #bdefff55}
+.car{position:absolute;width:110px;height:47px;border-radius:17px 20px 12px 12px;bottom:57px;filter:drop-shadow(0 13px 8px #0008)}
+.car:before{content:"";position:absolute;width:51px;height:23px;border-radius:13px 13px 3px 3px;top:-16px;left:29px;background:#a4f3ff;border:3px solid #087c9c}
+.car:after{content:"";position:absolute;left:11px;right:11px;bottom:-7px;height:16px;border-radius:10px;background:radial-gradient(circle at 14px 8px,#17202d 0 8px,transparent 9px),radial-gradient(circle at calc(100% - 14px) 8px,#17202d 0 8px,transparent 9px)}
+.car.bluecar{left:16%;background:linear-gradient(160deg,#61efff,#008cb9);transform:rotate(-8deg)}
+.car.orangecar{right:13%;background:linear-gradient(160deg,#ffc28f,#e65e1b);transform:rotate(8deg)}
+.boost{position:absolute;bottom:63px;left:7%;height:8px;width:65px;border-radius:10px;background:linear-gradient(90deg,transparent,#39ddff);filter:blur(4px);transform:rotate(8deg)}
+.visual-label{position:absolute;top:17px;left:18px;font-size:10px;letter-spacing:2px;font-weight:900;color:#bcefff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 38px}
+.stat{padding:16px;border:1px solid var(--line);border-radius:15px;background:#ffffff06}
+.stat b{display:block;font-size:18px;margin-bottom:4px}.stat small{color:var(--muted);font-size:11px}
+.game-section{padding:28px 0 55px;scroll-margin-top:20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:15px}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:900}
+h2{font-size:clamp(25px,4vw,36px);margin:7px 0 0;letter-spacing:-1px}
+.game-shell{border:1px solid #55dfff55;border-radius:18px;overflow:hidden;background:#020812;box-shadow:0 24px 70px #0008}
+.gamebar{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0b1b2b;border-bottom:1px solid var(--line)}
+.gamebar strong{font-size:12px;letter-spacing:1px}.gamebar small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.gamebar .btn{padding:9px 13px;font-size:11px}
+iframe{width:100%;height:min(73vh,700px);min-height:450px;display:block;border:0;background:#071321}
+.mobile-controls{display:none;padding:13px;background:#091522;border-top:1px solid var(--line);gap:9px;grid-template-columns:repeat(3,1fr)}
+.mobile-controls button{touch-action:none;user-select:none;border:1px solid #ffffff25;border-radius:11px;padding:13px 7px;background:#132b40;color:#effaff;font-weight:900;font-size:12px}
+.mobile-controls button:active{background:#1b6682;border-color:var(--cyan)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.info{border:1px solid var(--line);background:#ffffff06;border-radius:16px;padding:20px}
+.info h3{margin:0 0 10px;font-size:14px}.info p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+kbd{display:inline-block;background:#12283a;border:1px solid #ffffff25;border-bottom-width:2px;border-radius:5px;padding:2px 6px;color:#e8f7ff;font-size:10px;margin:2px}
+.notice{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid #ffbd6940;background:#ffb84d0b;color:#e8c99e;font-size:12px;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:#829caf;font-size:11px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.visual{min-height:220px}.nav{gap:12px;font-size:11px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:15px}.section-head{align-items:start;flex-direction:column}.info-grid{grid-template-columns:1fr}iframe{height:62vh;min-height:420px}.mobile-controls{display:grid}}
+@media(max-width:430px){.wrap{width:min(100% - 24px,1120px)}header{height:64px}.nav a:first-child{display:none}h1{letter-spacing:-2px}.lead{font-size:14px}.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.stat b{margin:0}.gamebar{align-items:start}.gamebar .btn{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#inicio" aria-label="Rocket Arena inicio"><span class="logo">⚡</span><span>ROCKET <span>ARENA</span></span></a>
+    <nav class="nav"><a href="#juego">JUGAR</a><a href="#controles">CONTROLES</a><a href="#online">MODO ONLINE</a></nav>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><i class="dot"></i> fútbol · coches · turbo</div>
+        <h1>ENTRA EN LA <span>ARENA 3D</span></h1>
+        <p class="lead">Conduce, salta, usa el turbo y golpea el balón para marcar. Una arena futurista de fútbol con coches, inspirada en Rocket League.</p>
+        <div class="actions"><a class="btn primary" href="#juego">▶ JUGAR AHORA</a><a class="btn secondary" href="#controles">VER CONTROLES</a></div>
+      </div>
+      <div class="visual" aria-label="Ilustración de coches y balón en una arena futurista">
+        <div class="visual-label">ARENA PRINCIPAL · 3D</div><div class="orb"></div><div class="boost"></div><div class="car bluecar"></div><div class="car orangecar"></div>
+      </div>
+    </section>
+    <section class="stats" aria-label="Características">
+      <div class="stat"><b>3:00</b><small>Partidos rápidos</small></div>
+      <div class="stat"><b>100%</b><small>Barra de turbo</small></div>
+      <div class="stat"><b>3D</b><small>Arena y física arcade</small></div>
+    </section>
+    <section class="game-section" id="juego">
+      <div class="section-head"><div><div class="kicker">PARTIDO EN CURSO</div><h2>Juega a Rocket Arena</h2></div><button class="btn secondary" id="fullscreen">⛶ PANTALLA COMPLETA</button></div>
+      <div class="game-shell">
+        <div class="gamebar"><div><strong>ROCKET ARENA 3D</strong><small>1 contra 1 online o práctica contra la CPU</small></div><a class="btn primary" href="juego.html" target="_blank" rel="noopener">ABRIR SOLO EL JUEGO ↗</a></div>
+        <iframe id="game" src="juego.html" title="Juego Rocket Arena 3D" allow="fullscreen" loading="eager"></iframe>
+        <div class="mobile-controls" aria-label="Controles táctiles">
+          <button data-key="KeyA">◀ GIRAR</button><button data-key="KeyW">▲ ACELERAR</button><button data-key="KeyD">GIRAR ▶</button>
+          <button data-key="KeyS">▼ ATRÁS</button><button data-key="Space">SALTAR</button><button data-key="ShiftLeft">⚡ TURBO</button>
+          <button data-key="ControlLeft" style="grid-column:span 3">DERRAPE</button>
+        </div>
+      </div>
+    </section>
+    <section class="info-grid" id="controles">
+      <article class="info"><h3>⌨️ Controles de teclado</h3><p><kbd>W</kbd> acelerar · <kbd>S</kbd> marcha atrás · <kbd>A</kbd> <kbd>D</kbd> girar · <kbd>ESPACIO</kbd> saltar y doble salto · <kbd>SHIFT</kbd> turbo · <kbd>CTRL</kbd> derrapar · <kbd>R</kbd> recolocar el coche.</p></article>
+      <article class="info" id="online"><h3>🌐 Multijugador online 1 vs 1</h3><p>Entra en el juego y pulsa JUGAR ONLINE. El servidor empareja automáticamente a dos jugadores, asigna los equipos azul y naranja y sincroniza los coches y el balón en tiempo real. Para que funcione, publica este proyecto completo con su servidor Node.js; no basta con subir únicamente los archivos HTML a un hosting estático.</p></article>
+    </section>
+    <div class="notice">Consejo: en ordenador, haz clic dentro del juego y usa el teclado. En móvil, utiliza los botones táctiles que aparecen debajo de la arena. El modo online requiere que el servidor esté encendido y que haya otro jugador buscando partida.</div>
+  </main>
+  <footer><span>ROCKET ARENA 3D · Proyecto independiente inspirado en Rocket League.</span><span>No es un producto oficial de Psyonix ni de Epic Games.</span></footer>
+</div>
+<script>
+const frame=document.getElementById('game');
+document.getElementById('fullscreen').addEventListener('click',()=>{
+  const target=frame;
+  if(target.requestFullscreen) target.requestFullscreen();
+  else if(target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+});
+function sendKey(code,type){
+  try{
+    const w=frame.contentWindow;
+    w.dispatchEvent(new w.KeyboardEvent(type,{code,bubbles:true,cancelable:true}));
+  }catch(e){console.warn('No se pudo enviar el control al juego',e);}
+}
+document.querySelectorAll('[data-key]').forEach(button=>{
+  const code=button.dataset.key;
+  button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture?.(e.pointerId);sendKey(code,'keydown');});
+  const release=e=>{e.preventDefault();sendKey(code,'keyup');};
+  button.addEventListener('pointerup',release);
+  button.addEventListener('pointercancel',release);
+  button.addEventListener('lostpointercapture',()=>sendKey(code,'keyup'));
+  button.addEventListener('contextmenu',e=>e.preventDefault());
+});
+</script>
+</body>
+</html>
